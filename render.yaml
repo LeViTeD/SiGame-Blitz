@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: tri-voprosa-sigame
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: HOST_PIN
+        generateValue: true
+      - key: QUESTION_SECONDS
+        value: "30"
